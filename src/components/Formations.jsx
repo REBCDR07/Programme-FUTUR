@@ -1,4 +1,5 @@
 import { AirplaneEngines, BrushFill, CodeSquare, Images, PcDisplayHorizontal, VectorPen } from "react-bootstrap-icons";
+import { Link } from 'react-router-dom';
 
 export default function Formations() {
     return <section id="formations" className="bg-gradient-to-r from-[rgba(101,179,217,.5)] p-5">
@@ -85,7 +86,7 @@ export default function Formations() {
             </article>
         </aside>
         <div className="text-center mt-10">
-            <a className="h-12 mt-10 px-10 py-3 font-semibold rounded-xl bg-[#24324d] text-white  md:mx-auto lg:text-left" href="/formations">En savoir plus</a>
+            <Link className="h-12 mt-10 px-10 py-3 font-semibold rounded-xl bg-[#24324d] text-white  md:mx-auto lg:text-left" to="/formations">En savoir plus</Link>
         </div>
     </section>
 }

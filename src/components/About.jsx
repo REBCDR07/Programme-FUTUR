@@ -1,7 +1,9 @@
+import { Link } from 'react-router-dom';
+
 export default function About() {
     return <section id="about" className="lg:flex lg:h-[550px]">
         <article className="md:bg-[#65b3d9] md:flex md:justify-center lg:w-1/2">
-            <img src="/public/images/about.jpg" className="w-full h-64 md:h-80 md:w-3/5 lg:h-full lg:w-full"/>
+            <img src="/images/about.jpg" className="w-full h-64 md:h-80 md:w-3/5 lg:h-full lg:w-full" alt="Présentation du programme"/>
         </article>
         <article className="bg-[#65b3d9] flex items-center justify-center lg:w-1/2">
             <div className="m-auto p-5 lg:w-4/5">
@@ -12,7 +14,7 @@ export default function About() {
                     l’informatique ne selimite pas à la programmation, FUTUR se concentre également sur lacompréhension du monde en ligne, de la sécurité 
                     numérique, de la création de contenu et de lacollaboration en réseau.
                 </p><br/><br/>
-                <a className="h-12 px-10 py-3 font-semibold rounded-xl bg-[#24324d] text-white  md:mx-auto lg:text-left" href="/inscription">En savoir plus</a>
+                <Link className="h-12 px-10 py-3 font-semibold rounded-xl bg-[#24324d] text-white  md:mx-auto lg:text-left" to="/inscription">En savoir plus</Link>
             </div>
         </article>
     </section>

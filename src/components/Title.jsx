@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types'
+
 export default function Title({children}) {
     return <section className="h-48 md:h-60 bg-[#24324d] text-white flex items-center justify-center">
         <div>
@@ -9,4 +11,8 @@ export default function Title({children}) {
             </div>
         </div>
     </section>
+}
+
+Title.propTypes = {
+    children: PropTypes.node.isRequired,
 }

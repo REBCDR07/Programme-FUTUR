@@ -12,7 +12,7 @@ export default function FormationsDetails() {
                     <h3 className="font-semibold text-center text-[#65b3d9]">DEVELOPPEMENT WEB</h3>
                 </div>
                 <div className="w-1/2">
-                    <img className="h-[150px] w-full" src="/public/images/about.jpg" alt=""/>
+                    <img className="h-[150px] w-full" src="/images/about.jpg" alt="Formation développement web"/>
                 </div>
             </div>
             <div className="flex mt-2">

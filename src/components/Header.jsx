@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Dialog, Popover } from '@headlessui/react'
+import { Link, NavLink } from 'react-router-dom'
 import {
   Bars3Icon,
   XMarkIcon,
@@ -7,15 +8,30 @@ import {
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const navigation = [
+    { label: 'Accueil', to: '/', end: true },
+    { label: 'A Propos', to: '/about' },
+    { label: 'Réalisations', to: '/realisations' },
+    { label: 'Formations', to: '/formations' },
+    { label: 'Contacts', to: '/contact' },
+  ]
+
+  const desktopLinkClass = ({ isActive }) => (
+    `text-lg font-semibold leading-6 items-center ${isActive ? 'text-[#65b3d9]' : 'hover:text-[#65b3d9]'}`
+  )
+
+  const mobileLinkClass = ({ isActive }) => (
+    `-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 ${isActive ? 'bg-[#65b3d9]' : 'hover:bg-[#65b3d9]'}`
+  )
 
   return (
     <header className="m-auto h-1/6">
       <nav className="w-4/5 m-auto flex max-w-7xl items-center justify-between p-1 lg:px-8" aria-label="Global">
         <div className="flex lg:flex-1">
-          <a href="/" className="-m-1.5 p-1.5 flex items-center">
-            <img className="xw-auto w-20 h-full mr-2" src="/public/images/logo.png" alt="Programme FUTUR" />
+          <Link to="/" className="-m-1.5 p-1.5 flex items-center">
+            <img className="h-full w-20 mr-2" src="/images/logo.png" alt="Programme FUTUR" />
             <h1 className='font-bold text-xl text-[#24324d]'>Programme FUTUR</h1>
-          </a>
+          </Link>
         </div>
         <div className="flex lg:hidden">
           <button
@@ -28,31 +44,21 @@ export default function Header() {
           </button>
         </div>
         <Popover.Group className="hidden lg:flex lg:gap-x-12">
-          <a href="/" className="text-lg font-semibold leading-6 items-center hover:text-[#65b3d9] active:bg-[#65b3d9]">
-            Accueil
-          </a>
-          <a href="/about" className="text-lg font-semibold leading-6 items-center hover:text-[#65b3d9] active:bg-[#65b3d9]">
-            A Propos
-          </a>
-          <a href="/realisations" className="text-lg font-semibold leading-6 items-center hover:text-[#65b3d9] active:bg-[#65b3d9]">
-            Réalisations
-          </a>
-          <a href="/formations" className="text-lg font-semibold leading-6 items-center hover:text-[#65b3d9] active:bg-[#65b3d9]">
-            Formations
-          </a>
-          <a href="/contact" className="text-lg font-semibold leading-6 items-center hover:text-[#65b3d9] active:bg-[#65b3d9]">
-            Contacts
-          </a>
+          {navigation.map((item) => (
+            <NavLink key={item.to} className={desktopLinkClass} end={item.end} to={item.to}>
+              {item.label}
+            </NavLink>
+          ))}
         </Popover.Group>
       </nav>
       <Dialog as="div" className="lg:hidden" open={mobileMenuOpen} onClose={setMobileMenuOpen}>
         <div className="fixed inset-0 z-10" />
         <Dialog.Panel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
           <div className="flex items-center justify-between">
-            <a href="/" className="-m-1.5 p-1.5 flex items-center">
-                <img className="xw-auto w-20 h-full" src="/public/images/logo.png" alt="Programme FUTUR" />
+            <Link onClick={() => setMobileMenuOpen(false)} to="/" className="-m-1.5 p-1.5 flex items-center">
+                <img className="h-full w-20" src="/images/logo.png" alt="Programme FUTUR" />
                 <h1 className='font-bold text-xl text-[#24324d]'>Programme FUTUR</h1>
-            </a>
+            </Link>
             <button
               type="button"
               className="-m-2.5 rounded-md p-2.5 text-gray-700"
@@ -65,36 +71,17 @@ export default function Header() {
           <div className="mt-6 flow-root">
             <div className="-my-6 divide-y divide-gray-500/10">
               <div className="space-y-2 py-6">
-                <a
-                  href="/"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 hover:bg-[#65b3d9]"
-                >
-                  Accueil
-                </a>
-                <a
-                  href="/about"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 hover:bg-[#65b3d9]"
-                >
-                  A Propos
-                </a>
-                <a
-                  href="/realisations"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 hover:bg-[#65b3d9]"
-                >
-                  Réalisations
-                </a>
-                <a
-                  href="/formations"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 hover:bg-[#65b3d9]"
-                >
-                  Formations
-                </a>
-                <a
-                  href="/contact"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 hover:bg-[#65b3d9]"
-                >
-                  Contacts
-                </a>
+                {navigation.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    className={mobileLinkClass}
+                    end={item.end}
+                    onClick={() => setMobileMenuOpen(false)}
+                    to={item.to}
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
               </div>
             </div>
           </div>

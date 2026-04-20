@@ -1,23 +1,24 @@
 import { CCircleFill, SendFill, Facebook, Whatsapp, Instagram, Linkedin } from "react-bootstrap-icons";
+import { Link } from 'react-router-dom';
 
 export default function Footer() {
     return <footer className="bg-[#24324d] text-white text-center md:text-left">
         <aside className="p-5 md:flex gap-5 md:p-10 lg:p-16">
             <article className="mb-4 md:w-1/3 text-center flex justify-center md:justify-start">
                 <div>
-                    <img src="/public/images/logo.png" className="w-20 h-20 m-auto" alt="Programme FUTUR"/>
+                    <img src="/images/logo.png" className="w-20 h-20 m-auto" alt="Programme FUTUR"/>
                     <h1 className="font-bold">Programme <br/> FUTUR</h1>
                 </div>
             </article>
             <article className="mb-4 md:w-1/3">
                 <h2 className="font-bold">LIENS UTILES</h2><br/>
                 <ul className="font-thin text-sm">
-                    <li><a href="/">Accueil</a></li>
-                    <li><a href="/about">A Propos</a></li>
-                    <li><a href="/formations">Formations</a></li>
-                    <li><a href="/realisations">Réalisations</a></li>
-                    <li><a href="/contact">Contacts</a></li>
-                    <li><a href="/inscription">Inscription</a></li>
+                    <li><Link to="/">Accueil</Link></li>
+                    <li><Link to="/about">A Propos</Link></li>
+                    <li><Link to="/formations">Formations</Link></li>
+                    <li><Link to="/realisations">Réalisations</Link></li>
+                    <li><Link to="/contact">Contacts</Link></li>
+                    <li><Link to="/inscription">Inscription</Link></li>
                 </ul>
             </article>
             <article className="mb-4 md:w-1/3 ">
@@ -35,18 +36,18 @@ export default function Footer() {
                 </form><br/>
                 <p className="font-thin text-sm">Restez connecter au Programme <br/> FUTUR où que vous soyez.</p><br/>
                 <div className="flex items-center justify-between w-2/5 m-auto md:m-0">
-                    <a href="https://www.facebook.com/profile.php?id=100093613764861" target="_blank">
+                    <a href="https://www.facebook.com/profile.php?id=100093613764861" target="_blank" rel="noreferrer" aria-label="Facebook">
                         <Facebook className="m-1 w-7 h-7"/>
                     </a>
-                    <a href="https://wa.me/22943135418" target="_blank">
+                    <a href="https://wa.me/22943135418" target="_blank" rel="noreferrer" aria-label="WhatsApp">
                         <Whatsapp className="m-1 w-7 h-7"/>
                     </a>
-                    <a href="https://www.instagram.com/programme_futur" target="_blank">
+                    <a href="https://www.instagram.com/programme_futur" target="_blank" rel="noreferrer" aria-label="Instagram">
                         <Instagram className="m-1 w-7 h-7"/>
                     </a>
-                    <a href="#" target="_blank">
+                    <span aria-label="LinkedIn bientôt disponible" title="LinkedIn bientôt disponible">
                         <Linkedin className="m-1 w-7 h-7"/>
-                    </a>
+                    </span>
                 </div>
             </article>
         </aside>

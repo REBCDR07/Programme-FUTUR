@@ -1,5 +1,7 @@
 import './App.css'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { useEffect } from 'react'
+import { createBrowserRouter, Link, RouterProvider } from 'react-router-dom'
+import PropTypes from 'prop-types'
 import TopHeader from './components/TopHeader'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -42,97 +44,120 @@ const router = createBrowserRouter([
     path: '/inscription',
     element: <InscriptionPage/>
   },
+  {
+    path: '*',
+    element: <NotFoundPage/>
+  },
 ])
 
 function App() {
   return <RouterProvider router={router} />
 }
 
-function Home() {
-  document.title = 'Accueil | Programme FUTUR'
+function usePageTitle(title) {
+  useEffect(() => {
+    document.title = title
+  }, [title])
+}
+
+function PageLayout({ title, children }) {
+  usePageTitle(title)
+
   return (
     <>
       <TopHeader/>
       <BackToTop/>
       <Header/>
+      {children}
+      <Footer/>
+    </>
+  )
+}
+
+PageLayout.propTypes = {
+  title: PropTypes.string.isRequired,
+  children: PropTypes.node.isRequired,
+}
+
+function Home() {
+  return (
+    <PageLayout title='Accueil | Programme FUTUR'>
       <Hero/>
       <About/>
       <Formations/>
       <Emplacements/>
       <Realisations/>
       <Partners/>
-      <Footer/>
-    </>
+    </PageLayout>
   )
 }
 
 function AproposPage() {
-  document.title = 'A Propos | Programme FUTUR'
   return (
-    <>
-      <TopHeader/>
-      <BackToTop/>
-      <Header/>
+    <PageLayout title='A Propos | Programme FUTUR'>
       <Title>A PROPOS</Title>
       <Abouts/>
       <Teams/>
       <PartnerSection/>
-      <Footer/>
-    </>
+    </PageLayout>
   )
 }
 
 function RealisationsPage() {
-  document.title = 'Réalisations | Programme FUTUR'
   return (
-    <>
-      <TopHeader/>
-      <BackToTop/>
-      <Header/>
+    <PageLayout title='Réalisations | Programme FUTUR'>
       <Title>REALISATIONS</Title>
       <RealisationsFilter/>
-      <Footer/>
-    </>
+    </PageLayout>
   )
 }
 
 function FormationsPage() {
-  document.title = 'Formations | Programme FUTUR'
   return (
-    <>
-      <TopHeader/>
-      <BackToTop/>
-      <Header/>
+    <PageLayout title='Formations | Programme FUTUR'>
       <Title>FORMATIONS</Title>
       <FormationsDetails/>
-      <Footer/>
-    </>
+    </PageLayout>
   )
 }
 
 function ContactPage() {
-  document.title = 'Contacts | Programme FUTUR'
   return (
-    <>
-      <TopHeader/>
-      <BackToTop/>
-      <Header/>
+    <PageLayout title='Contacts | Programme FUTUR'>
       <Title>CONTACTS</Title>
-      <Footer/>
-    </>
+      <section className='px-4 py-12 text-center'>
+        <p className='mx-auto max-w-2xl text-lg text-[#24324d]'>
+          La section contact est en cours de finalisation. Vous pouvez déjà nous joindre via nos réseaux sociaux.
+        </p>
+      </section>
+    </PageLayout>
   )
 }
 
 function InscriptionPage() {
-  document.title = 'Inscription | Programme FUTUR'
   return (
-    <>
-      <TopHeader/>
-      <BackToTop/>
-      <Header/>
+    <PageLayout title='Inscription | Programme FUTUR'>
       <Title>INSCRIPTION</Title>
-      <Footer/>
-    </>
+      <section className='px-4 py-12 text-center'>
+        <p className='mx-auto max-w-2xl text-lg text-[#24324d]'>
+          Le formulaire d&apos;inscription sera bientôt disponible. Revenez bientôt pour finaliser votre inscription.
+        </p>
+      </section>
+    </PageLayout>
+  )
+}
+
+function NotFoundPage() {
+  return (
+    <PageLayout title='Page introuvable | Programme FUTUR'>
+      <Title>404</Title>
+      <section className='px-4 py-12 text-center'>
+        <p className='text-lg text-[#24324d]'>Cette page n&apos;existe pas.</p>
+        <Link className='mt-6 inline-block rounded-xl bg-[#24324d] px-6 py-3 font-semibold text-white' to='/'>
+          Retour à l&apos;accueil
+        </Link>
+      </section>
+    </PageLayout>
   )
 }
 

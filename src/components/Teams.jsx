@@ -50,32 +50,32 @@ export default function Teams() {
         </div><br/><br/>
         <Slider {...settings} className="w-11/12 m-auto">
             <aside className="text-center">
-                <img src="/public/images/teams/member-1.JPG" alt="ORE Gauthier" className="w-40 h-40 m-auto rounded-full block"/>
+                <img src="/images/teams/member-1.JPG" alt="ORE Gauthier" className="w-40 h-40 m-auto rounded-full block"/>
                 <h3>ORE Gauthier</h3>
                 <p className="font-semibold">COORDINATEUR GENERAL</p>
             </aside>
             <aside className="text-center">
-                <img src="/public/images/teams/member-2.jpg" alt="Yoan Melson DANSOU" className="w-40 h-40 m-auto rounded-full block"/>
+                <img src="/images/teams/member-2.jpg" alt="Yoan Melson DANSOU" className="w-40 h-40 m-auto rounded-full block"/>
                 <h3>Yoan Melson DANSOU</h3>
                 <p className="font-semibold">PROMOTEUR</p>
             </aside>
             <aside className="text-center">
-                <img src="/public/images/teams/member-3.JPG" alt="Junior KOUKPAKI" className="w-40 h-40 m-auto rounded-full block"/>
+                <img src="/images/teams/member-3.JPG" alt="Junior KOUKPAKI" className="w-40 h-40 m-auto rounded-full block"/>
                 <h3>Junior KOUKPAKI</h3>
                 <p className="font-semibold">RD GRAPHISME</p>
             </aside>
             <aside className="text-center">
-                <img src="/public/images/teams/member-4.JPG" alt="Géraud CODJIA" className="w-40 h-40 m-auto border rounded-full block"/>
+                <img src="/images/teams/member-4.JPG" alt="Géraud CODJIA" className="w-40 h-40 m-auto border rounded-full block"/>
                 <h3>Géraud CODJIA</h3>
                 <p className="font-semibold">RD SERIGRAPHIE</p>
             </aside>
             <aside className="text-center">
-                <img src="/public/images/teams/member-5.JPG" alt="Hermann HOUNNOUVI" className="w-40 h-40 m-auto rounded-full block"/>
+                <img src="/images/teams/member-5.JPG" alt="Hermann HOUNNOUVI" className="w-40 h-40 m-auto rounded-full block"/>
                 <h3>Hermann HOUNNOUVI</h3>
                 <p className="font-semibold">RD DEVELOPPEMENT WEB</p>
             </aside>
             <aside className="text-center">
-                <img src="/public/images/teams/member-6.JPG" alt="François SAKITI" className="w-40 h-40 m-auto rounded-full block"/>
+                <img src="/images/teams/member-6.JPG" alt="François SAKITI" className="w-40 h-40 m-auto rounded-full block"/>
                 <h3>François SAKITI</h3>
                 <p className="font-semibold">RD INITIATION INFORMATIQUE</p>
             </aside>

@@ -1,6 +1,6 @@
 export default function PartnerSection() {
 
-    return <section className="px-3 py-16 lg:p-10 m-auto bg-[url('/public/images/partok2.png')]">
+    return <section className="px-3 py-16 lg:p-10 m-auto bg-[url('/images/partok2.png')]">
         <div className="text-center text-[#24324d]">
             <h2 className="font-bold text-2xl">NOS PARTENAIRES</h2>
             <div className="flex justify-center items-center">
@@ -10,7 +10,7 @@ export default function PartnerSection() {
             </div>
         </div><br/><br/>
         <div className="h-[450px] w-4/5 m-auto border border-cyan-950">
-            <img src="/public/images/partok1.png" className="w-full h-full"/>
+            <img src="/images/partok1.png" className="w-full h-full" alt="Partenaires du programme"/>
         </div>
         <p className="text-center font-semibold">
             Nous sommes tous plus que ravie de travailler et de contribuer à ce projet qui enseigne le numerique dès le bas âge

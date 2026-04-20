@@ -1,6 +1,6 @@
 export default function Abouts() {
     return <section>
-        <div id="about" className="lg:flex lg:h-[550px]">
+        <div className="lg:flex lg:h-[550px]">
             <article className="bg-[#65b3d9] flex items-center justify-center lg:w-1/2">
                 <div className="m-auto p-2 lg:w-4/5">
                     <h2 className="font-bold text-2xl md:text-center lg:text-left">LA VISION</h2><br/><br/>
@@ -12,12 +12,12 @@ export default function Abouts() {
                 </div>
             </article>
             <article className="md:bg-[#65b3d9] md:flex md:justify-center lg:w-1/2">
-                <img src="/public/images/about.jpg" className="w-full h-48 md:h-60 md:w-3/5 lg:h-full lg:w-full"/>
+                <img src="/images/about.jpg" className="w-full h-48 md:h-60 md:w-3/5 lg:h-full lg:w-full" alt="Vision du programme"/>
             </article>
         </div>
-        <div id="about" className="lg:flex lg:h-[550px]">
+        <div className="lg:flex lg:h-[550px]">
             <article className="md:bg-[#65b3d9] md:flex md:justify-center lg:w-1/2">
-                <img src="/public/images/about.jpg" className="w-full h-48 md:h-60 md:w-3/5 lg:h-full lg:w-full"/>
+                <img src="/images/about.jpg" className="w-full h-48 md:h-60 md:w-3/5 lg:h-full lg:w-full" alt="Mission du programme"/>
             </article>
             <article className="bg-[#65b3d9] flex items-center justify-center lg:w-1/2">
                 <div className="m-auto p-2 lg:w-4/5">
@@ -31,7 +31,7 @@ export default function Abouts() {
                 </div>
             </article>
         </div>
-        <div id="about" className="lg:flex lg:h-[550px]">
+        <div className="lg:flex lg:h-[550px]">
             <article className="bg-[#65b3d9] flex items-center justify-center lg:w-1/2">
                 <div className="m-auto p-2 lg:w-4/5">
                     <h2 className="font-bold text-2xl md:text-center lg:text-left">LES OBJECTIFS</h2><br/><br/>
@@ -45,7 +45,7 @@ export default function Abouts() {
                 </div>
             </article>
             <article className="md:bg-[#65b3d9] md:flex md:justify-center lg:w-1/2">
-                <img src="/public/images/about.jpg" className="w-full h-48 md:h-60 md:w-3/5 lg:h-full lg:w-full"/>
+                <img src="/images/about.jpg" className="w-full h-48 md:h-60 md:w-3/5 lg:h-full lg:w-full" alt="Objectifs du programme"/>
             </article>
         </div>
     </section>

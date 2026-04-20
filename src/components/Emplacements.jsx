@@ -28,7 +28,7 @@ export default function Emplacements() {
             </ul>
         </aside>
         <aside className="md:w-1/2">
-            <img src="/public/images/map.jpg" className="w-full h-full"/>
+            <img src="/images/map.jpg" className="w-full h-full" alt="Carte des sites de formation"/>
         </aside>
     </section>
 }
